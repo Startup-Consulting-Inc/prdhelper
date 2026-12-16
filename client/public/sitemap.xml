@@ -55,6 +55,43 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Agent Security series -->
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-prompt-injection</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-agent-as-attacker</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-accidents-nobody-ordered</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-price-of-permission</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-human-review</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-ai-guard</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- Pillar blog posts (high priority) -->
   <url>
     <loc>https://www.clearlyreqs.com/blog/hermes-agent-team-gateway-best-practices</loc>

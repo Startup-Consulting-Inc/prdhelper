@@ -93,6 +93,12 @@ const ClearlyOpenClawCaseStudyPost = lazyWithRetry(() => import('./pages/public/
 const OpenClawVsHermesPost = lazyWithRetry(() => import('./pages/public/blog/OpenClawVsHermesPost'));
 const OpenClawTeamOperationsPost = lazyWithRetry(() => import('./pages/public/blog/OpenClawTeamOperationsPost'));
 const HermesTeamGatewayBestPracticesPost = lazyWithRetry(() => import('./pages/public/blog/HermesTeamGatewayBestPracticesPost'));
+const AgentSecurityPost01 = lazyWithRetry(() => import('./pages/public/blog/AgentSecurityPost01'));
+const AgentSecurityPost02 = lazyWithRetry(() => import('./pages/public/blog/AgentSecurityPost02'));
+const AgentSecurityPost03 = lazyWithRetry(() => import('./pages/public/blog/AgentSecurityPost03'));
+const AgentSecurityPost04 = lazyWithRetry(() => import('./pages/public/blog/AgentSecurityPost04'));
+const AgentSecurityPost05 = lazyWithRetry(() => import('./pages/public/blog/AgentSecurityPost05'));
+const AgentSecurityPost06 = lazyWithRetry(() => import('./pages/public/blog/AgentSecurityPost06'));
 
 // Comparison & utility pages
 const SitemapPage = lazyWithRetry(() => import('./pages/public/SitemapPage'));
@@ -361,6 +367,12 @@ function App() {
         <Route path="/blog/openclaw-vs-hermes-agent" element={<OpenClawVsHermesPost />} />
         <Route path="/blog/openclaw-team-operations-guide" element={<OpenClawTeamOperationsPost />} />
         <Route path="/blog/hermes-agent-team-gateway-best-practices" element={<HermesTeamGatewayBestPracticesPost />} />
+        <Route path="/blog/agent-security-prompt-injection" element={<AgentSecurityPost01 />} />
+        <Route path="/blog/agent-security-agent-as-attacker" element={<AgentSecurityPost02 />} />
+        <Route path="/blog/agent-security-accidents-nobody-ordered" element={<AgentSecurityPost03 />} />
+        <Route path="/blog/agent-security-price-of-permission" element={<AgentSecurityPost04 />} />
+        <Route path="/blog/agent-security-human-review" element={<AgentSecurityPost05 />} />
+        <Route path="/blog/agent-security-ai-guard" element={<AgentSecurityPost06 />} />
         {/* Comparison & utility pages */}
         <Route path="/sitemap" element={<SitemapPage />} />
         <Route path="/clearly-vs-chatprd" element={<ClearlyVsChatPRDPage />} />

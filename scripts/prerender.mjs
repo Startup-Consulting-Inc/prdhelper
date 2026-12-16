@@ -52,6 +52,12 @@ const ROUTES = [
   '/blog/complete-guide-to-writing-brds',
   '/blog/translate-user-needs-to-requirements',
   '/blog/defining-the-right-problem-ai-era',
+  '/blog/agent-security-prompt-injection',
+  '/blog/agent-security-agent-as-attacker',
+  '/blog/agent-security-accidents-nobody-ordered',
+  '/blog/agent-security-price-of-permission',
+  '/blog/agent-security-human-review',
+  '/blog/agent-security-ai-guard',
   // Tool pages
   '/brd-generator',
   '/prd-generator',
