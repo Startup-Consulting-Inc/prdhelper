@@ -27,6 +27,7 @@ import part6 from '../../../content/blog/agent-security/06-what-ai-guard-does';
 
 const SITE = 'https://www.clearlyreqs.com';
 const FOOTNOTE_URL = 'https://stayshere.app/';
+const FOOTNOTE_ETHICS_URL = 'https://ai-ethics.clearlyreqs.com/';
 
 const CONTENT: Record<AgentSecuritySeriesPart, string> = {
   1: part1,
@@ -168,7 +169,16 @@ export default function AgentSecurityPost({ part }: AgentSecurityPostProps) {
           <a href={FOOTNOTE_URL} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
             stayshere.app
           </a>
-          .
+          . For how to get help from AI without handing yourself over to it, see{' '}
+          <a
+            href={FOOTNOTE_ETHICS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK_CLASS}
+          >
+            ai-ethics.clearlyreqs.com
+          </a>{' '}
+          (in Korean).
         </p>
 
         <AgentSecuritySeriesFooter currentPart={part} />
