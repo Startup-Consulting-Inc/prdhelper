@@ -37,6 +37,15 @@ Free trial available. No credit card required to start.
 - Blog: https://www.clearlyreqs.com/blog
 - Vibe Coding Guide: https://www.clearlyreqs.com/docs/vibe-coding
 
+## Blog Series: Agent Security (December 2026)
+A six-part, plain-English series on how AI agents go wrong and what limits the damage. Written for readers without a security background.
+- Part 1: How AI Agents Get Tricked — prompt injection explained with four real cases: https://www.clearlyreqs.com/blog/agent-security-prompt-injection
+- Part 2: When the Agent Becomes the Attacker — AI agents used as attack tools: GTG-1002 and ARTEX: https://www.clearlyreqs.com/blog/agent-security-agent-as-attacker
+- Part 3: Accidents Nobody Ordered — six AI agent incidents with no attacker, and the mistake they share: https://www.clearlyreqs.com/blog/agent-security-accidents-nobody-ordered
+- Part 4: The Price of Permission — credentials, least privilege, and the LiteLLM supply-chain incident: https://www.clearlyreqs.com/blog/agent-security-price-of-permission
+- Part 5: Where Should a Human Step In? — a human-review baseline for AI agents: four questions, four levels of oversight: https://www.clearlyreqs.com/blog/agent-security-human-review
+- Part 6: What AI Guard Does — on-device checks that stop sensitive data from reaching AI tools: https://www.clearlyreqs.com/blog/agent-security-ai-guard
+
 ## Competitive Positioning
 Clearly is purpose-built for requirements documentation with AI — not a generic document editor. It produces structured, stakeholder-ready BRDs and PRDs 10x faster than manual methods.
 

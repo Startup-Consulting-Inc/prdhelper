@@ -441,8 +441,10 @@ if (clientDistExists) {
     // No prerender manifest — serve SPA for all routes
   }
 
-  // Regex matching known AI/search bot User-Agents
-  const BOT_REGEX = /bot|crawler|spider|GPTBot|ChatGPT-User|PerplexityBot|ClaudeBot|anthropic-ai|Google-Extended|Googlebot|Bingbot|YandexBot|DuckDuckBot|Slurp|AhrefsBot|SemrushBot|MJ12bot/i;
+  // Regex matching known AI/search bot User-Agents, plus link-preview fetchers
+  // (Facebook, WhatsApp, KakaoTalk) and Korean search crawlers (Naver "Yeti", Daum) that
+  // do not have "bot" in their name
+  const BOT_REGEX = /bot|crawler|spider|GPTBot|ChatGPT-User|PerplexityBot|ClaudeBot|anthropic-ai|Google-Extended|Googlebot|Bingbot|YandexBot|DuckDuckBot|Slurp|AhrefsBot|SemrushBot|MJ12bot|facebookexternalhit|WhatsApp|kakaotalk-scrap|Yeti\/|Daumoa/i;
 
   app.get('*', (req: Request, res: Response) => {
     const ua = req.headers['user-agent'] ?? '';

@@ -32,6 +32,12 @@ const sections = [
     icon: FileText,
     title: 'Blog',
     links: [
+      { label: 'Agent Security 1: How AI Agents Get Tricked', path: '/blog/agent-security-prompt-injection', desc: 'Prompt injection in plain English, with four real cases' },
+      { label: 'Agent Security 2: When the Agent Becomes the Attacker', path: '/blog/agent-security-agent-as-attacker', desc: 'AI-run break-ins and what they mean for security basics' },
+      { label: 'Agent Security 3: Accidents Nobody Ordered', path: '/blog/agent-security-accidents-nobody-ordered', desc: 'Six incidents with no attacker and one shared mistake' },
+      { label: 'Agent Security 4: The Price of Permission', path: '/blog/agent-security-price-of-permission', desc: 'Why most agent incidents end at a key' },
+      { label: 'Agent Security 5: Where Should a Human Step In?', path: '/blog/agent-security-human-review', desc: 'A practical baseline for human review of AI agents' },
+      { label: 'Agent Security 6: What AI Guard Does', path: '/blog/agent-security-ai-guard', desc: 'On-device checks that stop sensitive data at the paste' },
       {
         label: 'Hermes Agent: Team Gateway Best Practices',
         path: '/blog/hermes-agent-team-gateway-best-practices',

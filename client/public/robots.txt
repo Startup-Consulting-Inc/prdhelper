@@ -6,6 +6,7 @@
 #
 # Recent Changes:
 # - [2025-10-30] Initial creation with permissive rules for general crawlers and specific AI agents.
+# - [2026-12-16] Named more AI crawlers explicitly; sitemap location is now an absolute URL.
 
 # Allow all user agents to crawl the entire site
 User-agent: *
@@ -21,5 +22,14 @@ Disallow:
 User-agent: ChatGPT-User
 Disallow:
 
+User-agent: OAI-SearchBot
+Disallow:
+
+User-agent: ClaudeBot
+Disallow:
+
+User-agent: PerplexityBot
+Disallow:
+
 # Sitemap location
-Sitemap: /sitemap.xml
+Sitemap: https://www.clearlyreqs.com/sitemap.xml

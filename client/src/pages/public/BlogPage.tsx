@@ -26,6 +26,26 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import {
+  AGENT_SECURITY_SERIES_AUTHOR,
+  AGENT_SECURITY_SERIES_CATEGORY,
+  AGENT_SECURITY_SERIES_DATE,
+  AGENT_SECURITY_SERIES_POSTS,
+} from './blog/agentSecuritySeries';
+
+interface BlogListPost {
+  id: number;
+  slug: string;
+  title: string;
+  excerpt: string;
+  author: string;
+  date: string;
+  readTime: string;
+  category: string;
+  /** Optional card image; cards without one show the category icon. */
+  image?: string;
+  imageAlt?: string;
+}
 
 const CATEGORY_STYLES: Record<string, { bg: string; text: string; icon: LucideIcon }> = {
   Guides:               { bg: 'bg-blue-500',    text: 'text-blue-50',    icon: BookOpen },
@@ -55,7 +75,20 @@ export default function BlogPage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [query, setQuery] = useState('');
 
-  const blogPosts = [
+  const blogPosts: BlogListPost[] = [
+    // Agent Security series (ids 48–53), listed in reading order
+    ...AGENT_SECURITY_SERIES_POSTS.map(post => ({
+      id: 47 + post.part,
+      slug: post.slug,
+      title: post.title,
+      excerpt: post.excerpt,
+      author: AGENT_SECURITY_SERIES_AUTHOR,
+      date: AGENT_SECURITY_SERIES_DATE,
+      readTime: post.readTime,
+      category: AGENT_SECURITY_SERIES_CATEGORY,
+      image: post.image,
+      imageAlt: post.imageAlt,
+    })),
     {
       id: 47,
       slug: 'agentic-coding-needs-requirements-2026',
@@ -580,7 +613,7 @@ export default function BlogPage() {
   return (
     <PublicLayout>
       <SEO
-        title="Blog \u2013 Requirements Documentation & AI Development"
+        title="Blog – Requirements Documentation & AI Development"
         description="Articles on product requirements, PRDs, BRDs, and AI-assisted development for product managers and teams. Expert guides and best practices."
         path="/blog"
       />
@@ -750,9 +783,19 @@ export default function BlogPage() {
                 key={post.id}
                 className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow"
               >
-                {/* Category-color header with icon */}
+                {/* Card header: article image when the post has one, else category color + icon */}
                 <div className={`h-36 ${style.bg} flex items-center justify-center relative`}>
-                  <Icon className={`h-12 w-12 ${style.text} opacity-80`} />
+                  {post.image ? (
+                    <img
+                      src={post.image}
+                      alt={post.imageAlt ?? ''}
+                      className="absolute inset-0 h-full w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <Icon className={`h-12 w-12 ${style.text} opacity-80`} />
+                  )}
                   {postIsNew && (
                     <span className="absolute top-3 right-3 px-2 py-0.5 bg-white/90 text-gray-800 text-xs font-semibold rounded-full">
                       New
@@ -808,7 +851,7 @@ export default function BlogPage() {
         <div className="bg-gradient-to-r from-primary-600 to-accent-600 rounded-xl p-12 text-center text-white">
           <h2 className="text-2xl font-bold mb-4">Stop writing requirements from scratch</h2>
           <p className="text-primary-100 mb-6 max-w-2xl mx-auto">
-            Clearly's AI wizard generates complete BRDs and PRDs in 15\u201330 minutes. Everything
+            Clearly's AI wizard generates complete BRDs and PRDs in 15–30 minutes. Everything
             covered in these articles, automated.
           </p>
           <Link

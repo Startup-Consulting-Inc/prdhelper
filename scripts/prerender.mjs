@@ -52,6 +52,12 @@ const ROUTES = [
   '/blog/complete-guide-to-writing-brds',
   '/blog/translate-user-needs-to-requirements',
   '/blog/defining-the-right-problem-ai-era',
+  '/blog/agent-security-prompt-injection',
+  '/blog/agent-security-agent-as-attacker',
+  '/blog/agent-security-accidents-nobody-ordered',
+  '/blog/agent-security-price-of-permission',
+  '/blog/agent-security-human-review',
+  '/blog/agent-security-ai-guard',
   // Tool pages
   '/brd-generator',
   '/prd-generator',
@@ -92,6 +98,21 @@ async function prerender() {
 
       // Strip any existing canonical (prevents duplicates if index.html ever gets one re-added)
       output = output.replace(/<link rel="canonical"[^>]*\/?>/gi, '');
+
+      // Drop the site-wide meta tags that this page replaces (description, og:*, twitter:*, ...).
+      // Without this the generic homepage tags come first in <head> and crawlers use those.
+      const pageMeta = helmet?.meta?.toString() ?? '';
+      const pageMetaKeys = new Set(
+        [...pageMeta.matchAll(/\s(?:name|property)="([^"]+)"/g)].map((m) => m[1])
+      );
+      if (pageMetaKeys.has('og:url')) pageMetaKeys.add('twitter:url');
+      for (const key of pageMetaKeys) {
+        const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        output = output.replace(
+          new RegExp(`[ \\t]*<meta\\s+(?:name|property)="${escaped}"[^>]*>\\r?\\n?`, 'gi'),
+          ''
+        );
+      }
 
       // Inject rendered app HTML into #root
       output = output.replace(

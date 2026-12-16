@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <!-- Homepage -->
   <url>
     <loc>https://www.clearlyreqs.com/</loc>
@@ -51,9 +52,64 @@
   <!-- Blog -->
   <url>
     <loc>https://www.clearlyreqs.com/blog</loc>
-    <lastmod>2026-03-20</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <!-- Agent Security series -->
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-prompt-injection</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.clearlyreqs.com/blog/agent-security/01-prompt-injection.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-agent-as-attacker</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.clearlyreqs.com/blog/agent-security/02-agent-as-attacker.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-accidents-nobody-ordered</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.clearlyreqs.com/blog/agent-security/03-accidents-nobody-ordered.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-price-of-permission</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.clearlyreqs.com/blog/agent-security/04-price-of-permission.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-human-review</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.clearlyreqs.com/blog/agent-security/05-human-review-baseline.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.clearlyreqs.com/blog/agent-security-ai-guard</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://www.clearlyreqs.com/blog/agent-security/06-what-ai-guard-does.jpg</image:loc>
+    </image:image>
   </url>
   <!-- Pillar blog posts (high priority) -->
   <url>

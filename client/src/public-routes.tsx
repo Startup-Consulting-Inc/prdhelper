@@ -33,6 +33,12 @@ import CSDegreeAIEraPost from './pages/public/blog/CSDegreeAIEraPost';
 import DatabaseLandscapeAIEraPost from './pages/public/blog/DatabaseLandscapeAIEraPost';
 import AgenticCodingRequirements2026Post from './pages/public/blog/AgenticCodingRequirements2026Post';
 import AgenticCodingNeedsRequirements2026Post from './pages/public/blog/AgenticCodingNeedsRequirements2026Post';
+import AgentSecurityPost01 from './pages/public/blog/AgentSecurityPost01';
+import AgentSecurityPost02 from './pages/public/blog/AgentSecurityPost02';
+import AgentSecurityPost03 from './pages/public/blog/AgentSecurityPost03';
+import AgentSecurityPost04 from './pages/public/blog/AgentSecurityPost04';
+import AgentSecurityPost05 from './pages/public/blog/AgentSecurityPost05';
+import AgentSecurityPost06 from './pages/public/blog/AgentSecurityPost06';
 
 // Tool pages
 import BRDGeneratorPage from './pages/public/BRDGeneratorPage';
@@ -88,6 +94,12 @@ export function PublicRoutes() {
       <Route path="/blog/database-landscape-ai-era" element={<DatabaseLandscapeAIEraPost />} />
       <Route path="/blog/agentic-coding-requirements-2026" element={<AgenticCodingRequirements2026Post />} />
       <Route path="/blog/agentic-coding-needs-requirements-2026" element={<AgenticCodingNeedsRequirements2026Post />} />
+      <Route path="/blog/agent-security-prompt-injection" element={<AgentSecurityPost01 />} />
+      <Route path="/blog/agent-security-agent-as-attacker" element={<AgentSecurityPost02 />} />
+      <Route path="/blog/agent-security-accidents-nobody-ordered" element={<AgentSecurityPost03 />} />
+      <Route path="/blog/agent-security-price-of-permission" element={<AgentSecurityPost04 />} />
+      <Route path="/blog/agent-security-human-review" element={<AgentSecurityPost05 />} />
+      <Route path="/blog/agent-security-ai-guard" element={<AgentSecurityPost06 />} />
 
       {/* Tool pages */}
       <Route path="/brd-generator" element={<BRDGeneratorPage />} />

@@ -32,6 +32,14 @@ export interface BlogPostLayoutProps {
   children: ReactNode;
   relatedPosts?: Array<{ slug: string; title: string; category: string; date: string }>;
   faqItems?: FaqItem[];
+  /** Longer, keyword-led title for <title> and social cards. The H1 keeps `title`. */
+  seoTitle?: string;
+  /** Social / schema image: a site path ("/blog/x.jpg") or an absolute URL. */
+  image?: string;
+  /** Topic keywords for the meta keywords tag and the Article schema. */
+  keywords?: string[];
+  /** Extra Article schema fields, e.g. isPartOf for a series. */
+  schemaExtra?: Record<string, unknown>;
 }
 
 const BASE_URL = 'https://www.clearlyreqs.com';
@@ -161,8 +169,14 @@ export function BlogPostLayout({
   children,
   relatedPosts,
   faqItems,
+  seoTitle,
+  image,
+  keywords,
+  schemaExtra,
 }: BlogPostLayoutProps) {
   const canonicalUrl = `${BASE_URL}/blog/${slug}`;
+  const metaTitle = seoTitle ?? title;
+  const imageUrl = image ? (image.startsWith('http') ? image : `${BASE_URL}${image}`) : undefined;
   const formattedDate = new Date(date).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
@@ -229,7 +243,17 @@ export function BlogPostLayout({
     datePublished: date,
     ...(dateModified ? { dateModified } : {}),
     url: canonicalUrl,
-    publisher: { '@type': 'Organization', name: 'Clearly', url: BASE_URL },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+    ...(imageUrl ? { image: [imageUrl] } : {}),
+    ...(keywords && keywords.length > 0 ? { keywords: keywords.join(', ') } : {}),
+    articleSection: category,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Clearly',
+      url: BASE_URL,
+      logo: { '@type': 'ImageObject', url: `${BASE_URL}/logo.svg` },
+    },
+    ...schemaExtra,
   };
 
   const faqSchema = faqItems && faqItems.length > 0
@@ -254,16 +278,25 @@ export function BlogPostLayout({
   return (
     <PublicLayout>
       <Helmet>
-        <title>{title} | Clearly</title>
+        <title>{`${metaTitle} | Clearly`}</title>
         <meta name="description" content={excerpt} />
+        {keywords && keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+        <meta name="author" content={author} />
         <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content={title} />
+        <meta property="og:title" content={metaTitle} />
         <meta property="og:description" content={excerpt} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Clearly" />
+        {imageUrl && <meta property="og:image" content={imageUrl} />}
+        <meta property="article:published_time" content={date} />
+        {dateModified && <meta property="article:modified_time" content={dateModified} />}
+        <meta property="article:author" content={author} />
+        <meta property="article:section" content={category} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={title} />
+        <meta name="twitter:title" content={metaTitle} />
         <meta name="twitter:description" content={excerpt} />
+        {imageUrl && <meta name="twitter:image" content={imageUrl} />}
         <script type="application/ld+json">{JSON.stringify(articleSchema)}</script>
         {faqSchema && (
           <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
