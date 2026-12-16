@@ -613,7 +613,7 @@ export default function BlogPage() {
   return (
     <PublicLayout>
       <SEO
-        title="Blog \u2013 Requirements Documentation & AI Development"
+        title="Blog – Requirements Documentation & AI Development"
         description="Articles on product requirements, PRDs, BRDs, and AI-assisted development for product managers and teams. Expert guides and best practices."
         path="/blog"
       />
@@ -851,7 +851,7 @@ export default function BlogPage() {
         <div className="bg-gradient-to-r from-primary-600 to-accent-600 rounded-xl p-12 text-center text-white">
           <h2 className="text-2xl font-bold mb-4">Stop writing requirements from scratch</h2>
           <p className="text-primary-100 mb-6 max-w-2xl mx-auto">
-            Clearly's AI wizard generates complete BRDs and PRDs in 15\u201330 minutes. Everything
+            Clearly's AI wizard generates complete BRDs and PRDs in 15–30 minutes. Everything
             covered in these articles, automated.
           </p>
           <Link

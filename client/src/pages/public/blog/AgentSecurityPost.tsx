@@ -8,7 +8,6 @@
 
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Helmet } from 'react-helmet-async';
 import { BlogPostLayout } from '../../../components/blog/BlogPostLayout';
 import { AgentSecuritySeriesBanner, AgentSecuritySeriesFooter } from './AgentSecuritySeriesNav';
 import {
@@ -16,6 +15,7 @@ import {
   AGENT_SECURITY_SERIES_CATEGORY,
   AGENT_SECURITY_SERIES_DATE,
   AGENT_SECURITY_SERIES_POSTS,
+  AGENT_SECURITY_SERIES_TITLE,
   type AgentSecuritySeriesPart,
 } from './agentSecuritySeries';
 import part1 from '../../../content/blog/agent-security/01-prompt-injection';
@@ -105,23 +105,29 @@ interface AgentSecurityPostProps {
 
 export default function AgentSecurityPost({ part }: AgentSecurityPostProps) {
   const post = AGENT_SECURITY_SERIES_POSTS[part - 1];
-  const ogImage = `${SITE}${post.image}`;
 
   return (
     <BlogPostLayout
       title={post.title}
+      seoTitle={post.seoTitle}
       author={AGENT_SECURITY_SERIES_AUTHOR}
       date={AGENT_SECURITY_SERIES_DATE}
       readTime={post.readTime}
       category={AGENT_SECURITY_SERIES_CATEGORY}
       excerpt={post.excerpt}
       slug={post.slug}
+      image={post.image}
+      keywords={post.keywords}
+      faqItems={post.faq}
+      schemaExtra={{
+        isPartOf: {
+          '@type': 'CreativeWorkSeries',
+          name: `${AGENT_SECURITY_SERIES_TITLE} (six-part series)`,
+          url: `${SITE}/blog/${AGENT_SECURITY_SERIES_POSTS[0].slug}`,
+        },
+        position: part,
+      }}
     >
-      <Helmet>
-        <meta property="og:image" content={ogImage} />
-        <meta name="twitter:image" content={ogImage} />
-      </Helmet>
-
       <div className="not-prose max-w-[760px] mx-auto w-full text-[1.05rem] sm:text-[1.125rem] leading-[1.78] text-gray-800 dark:text-gray-200">
         <AgentSecuritySeriesBanner currentPart={part} />
 
@@ -137,6 +143,25 @@ export default function AgentSecurityPost({ part }: AgentSecurityPostProps) {
         <ReactMarkdown remarkPlugins={[remarkGfm]} components={MARKDOWN_COMPONENTS}>
           {CONTENT[part]}
         </ReactMarkdown>
+
+        {/* Short answers: visible here and published as FAQPage schema by the layout */}
+        <section className="mt-14 rounded-2xl border border-gray-200 dark:border-gray-700 bg-gray-50/80 dark:bg-gray-800/40 px-5 sm:px-7 py-6">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+            Quick answers
+          </h2>
+          <dl className="mt-4 space-y-5">
+            {post.faq.map(item => (
+              <div key={item.question}>
+                <dt className="text-base sm:text-[1.05rem] font-semibold text-gray-900 dark:text-white">
+                  {item.question}
+                </dt>
+                <dd className="mt-1.5 text-base leading-relaxed text-gray-700 dark:text-gray-300">
+                  {item.answer}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
 
         <p className="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
           Learn more about keeping sensitive data out of AI tools at{' '}
