@@ -446,12 +446,20 @@ if (clientDistExists) {
   // do not have "bot" in their name
   const BOT_REGEX = /bot|crawler|spider|GPTBot|ChatGPT-User|PerplexityBot|ClaudeBot|anthropic-ai|Google-Extended|Googlebot|Bingbot|YandexBot|DuckDuckBot|Slurp|AhrefsBot|SemrushBot|MJ12bot|facebookexternalhit|WhatsApp|kakaotalk-scrap|Yeti\/|Daumoa/i;
 
+  // Fetchers that AI assistants use when a person asks them to read a page (Claude-User,
+  // Perplexity-User, ...), and plain HTTP clients. None of them run JavaScript, so without
+  // the prerendered page they would only get the empty app shell.
+  const AI_FETCHER_REGEX = /Claude-User|Claude-Agent|claude-code|Perplexity-User|MistralAI|meta-external|meta-webindexer|Google-Agent|GoogleOther|Google-NotebookLM|cohere-ai|Hunyuan|curl\/|Wget\/|python-requests|python-httpx|aiohttp|Go-http-client|node-fetch|undici|axios\/|okhttp|libwww-perl/i;
+
   app.get('*', (req: Request, res: Response) => {
     const ua = req.headers['user-agent'] ?? '';
-    const isBot = BOT_REGEX.test(ua);
+    // No User-Agent at all also means a non-browser client
+    const isBot = ua === '' || BOT_REGEX.test(ua) || AI_FETCHER_REGEX.test(ua);
+    // "/blog/" and "/blog" are the same page
+    const routePath = req.path.length > 1 ? req.path.replace(/\/+$/, '') : req.path;
 
-    if (isBot && prerenderedRoutes.has(req.path)) {
-      return res.sendFile(prerenderedRoutes.get(req.path)!);
+    if (isBot && prerenderedRoutes.has(routePath)) {
+      return res.sendFile(prerenderedRoutes.get(routePath)!);
     }
 
     res.sendFile(path.join(clientDistPath, 'index.html'));
